@@ -59,15 +59,6 @@ YURAGI_FONT="/path/to/title-font.otf" pnpm dev
 downloaded into the same shared cache. Production builds use the configured
 remote default and do not commit font files to the repository.
 
-## Quick start highlighting
-
-The install command and React example use
-[Geist Mono Highlight](https://geist-mono-highlight.vercel.app/).
-`QuickStart.css` loads the
-[WOFF2](https://geist-mono-highlight.vercel.app/GeistMonoHighlight.woff2)
-directly from the project site and uses the built-in One Dark theme with
-the dark palette. Both snippets use system monospace if the font is unavailable.
-
 ## Requirements
 
 - Node.js 24 and pnpm 11.
