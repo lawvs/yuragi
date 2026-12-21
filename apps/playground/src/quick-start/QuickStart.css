@@ -6,7 +6,6 @@
 }
 
 .quick-start {
-  --code-font: ui-monospace, SFMono-Regular, Menlo, monospace;
   padding: clamp(72px, 10vw, 130px);
   border-bottom: 1px solid var(--color-border);
   scroll-margin-top: 24px;
@@ -35,13 +34,13 @@
 
 .quick-start-row > span {
   color: var(--color-fg-secondary);
-  font: 0.66rem/1.5 var(--code-font);
+  font: 0.66rem/1.5 ui-monospace, SFMono-Regular, Menlo, monospace;
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }
 
 .quick-start code {
-  font-family: "Geist Mono Highlight", var(--code-font);
+  font-family: "Geist Mono Highlight", ui-monospace, SFMono-Regular, Menlo, monospace;
   font-kerning: none;
   font-variation-settings: "THME" 3;
   font-palette: dark;
@@ -75,7 +74,7 @@
   border-bottom: 1px solid var(--color-border);
   padding: 10px 16px;
   color: var(--color-fg-secondary);
-  font: 0.66rem/1.4 var(--code-font);
+  font: 0.66rem/1.4 ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 .code-block pre {
