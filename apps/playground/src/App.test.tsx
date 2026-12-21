@@ -162,7 +162,6 @@ describe("App", () => {
   let host: HTMLDivElement;
 
   afterEach(() => {
-    vi.unstubAllGlobals();
     host.remove();
     reactMocks.startTransition.mockClear();
     staticYuragiMocks.mountCount = 0;
@@ -217,44 +216,6 @@ describe("App", () => {
     expect(title?.getAttribute("data-hover")).toBe("outline");
     expect(title?.getAttribute("data-animation-speed")).toBe("1.4");
     expect(host.querySelector("section#playground")).not.toBeNull();
-  });
-
-  it("highlights each Quick start snippet when it enters view", () => {
-    type Notify = (entries: { isIntersecting: boolean }[]) => void;
-    const observers = new Map<Element, Notify>();
-    const disconnect = vi.fn();
-    vi.stubGlobal(
-      "IntersectionObserver",
-      class {
-        constructor(readonly notify: Notify) {}
-        observe(code: Element) {
-          observers.set(code, this.notify);
-        }
-        disconnect = disconnect;
-      },
-    );
-    renderApp();
-
-    const install = host.querySelector("#quick-start .install-block code")!;
-    const example = host.querySelector("#quick-start pre code")!;
-    const notifyInstall = observers.get(install)!;
-    const notifyExample = observers.get(example)!;
-    const source = example.textContent;
-    expect(source).toContain("<YuragiText");
-    act(() => notifyInstall([{ isIntersecting: false }]));
-    expect(host.querySelector("#quick-start .highlighted")).toBeNull();
-
-    act(() => notifyInstall([{ isIntersecting: true }]));
-    expect(install.classList.contains("highlighted")).toBe(true);
-    expect(install.textContent).toBe("pnpm add @yuragi-labs/react");
-    expect(example.classList.contains("highlighted")).toBe(false);
-
-    act(() => {
-      notifyExample([{ isIntersecting: false }, { isIntersecting: true }]);
-    });
-    expect(example.classList.contains("highlighted")).toBe(true);
-    expect(example.textContent).toBe(source);
-    expect(disconnect).toHaveBeenCalledTimes(2);
   });
 
   it("remounts the wordmark to replay enter without playing exit", () => {

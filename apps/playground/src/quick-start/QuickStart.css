@@ -53,6 +53,15 @@
   font-family: var(--code-font);
 }
 
+@supports (font-palette: --yuragi) {
+  .quick-start code {
+    font-family: "Geist Mono Highlight", var(--code-font);
+    font-kerning: none;
+    font-variation-settings: "THME" 3;
+    font-palette: --yuragi;
+  }
+}
+
 .install-block,
 .code-block {
   min-width: 0;
@@ -94,15 +103,6 @@
   color: var(--color-fg);
   font-size: 0.82rem;
   line-height: 1.75;
-}
-
-@supports (font-palette: --yuragi) {
-  .quick-start code.highlighted {
-    font-family: "Geist Mono Highlight", var(--code-font);
-    font-kerning: none;
-    font-variation-settings: "THME" 3;
-    font-palette: --yuragi;
-  }
 }
 
 @media (max-width: 560px) {

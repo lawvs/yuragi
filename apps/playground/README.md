@@ -63,7 +63,6 @@ remote default for the title font.
 
 The install command and React example share
 [Geist Mono Highlight](https://geist-mono-highlight.vercel.app/).
-The browser loads the font when either snippet first enters the viewport.
 `QuickStart.css` applies Yuragi's colors to the One Dark theme.
 
 The playground serves the standard WOFF2 alongside the
