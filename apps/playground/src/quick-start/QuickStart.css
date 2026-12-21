@@ -5,15 +5,6 @@
   font-display: swap;
 }
 
-/* Theme 3 (One Dark) uses palette entries 16–23. */
-@font-palette-values --yuragi {
-  font-family: "Geist Mono Highlight";
-  base-palette: dark;
-  override-colors:
-    16 #9d98a5, 17 #b2d7c5, 18 #efc28a, 19 #f29ac2,
-    20 #cab7f4, 21 #c2b7f5, 22 #e3be8f, 23 #b7adbf;
-}
-
 .quick-start {
   --code-font: ui-monospace, SFMono-Regular, Menlo, monospace;
   padding: clamp(72px, 10vw, 130px);
@@ -50,16 +41,10 @@
 }
 
 .quick-start code {
-  font-family: var(--code-font);
-}
-
-@supports (font-palette: --yuragi) {
-  .quick-start code {
-    font-family: "Geist Mono Highlight", var(--code-font);
-    font-kerning: none;
-    font-variation-settings: "THME" 3;
-    font-palette: --yuragi;
-  }
+  font-family: "Geist Mono Highlight", var(--code-font);
+  font-kerning: none;
+  font-variation-settings: "THME" 3;
+  font-palette: dark;
 }
 
 .install-block,

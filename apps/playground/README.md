@@ -65,8 +65,8 @@ The install command and React example use
 [Geist Mono Highlight](https://geist-mono-highlight.vercel.app/).
 `QuickStart.css` loads the
 [WOFF2](https://geist-mono-highlight.vercel.app/GeistMonoHighlight.woff2)
-directly from the project site and applies Yuragi's colors to the One Dark
-theme. Both snippets use system monospace if the font is unavailable.
+directly from the project site and uses the built-in One Dark theme with
+the dark palette. Both snippets use system monospace if the font is unavailable.
 
 ## Requirements
 
