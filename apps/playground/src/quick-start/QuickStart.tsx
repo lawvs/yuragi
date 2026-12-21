@@ -10,6 +10,19 @@ export function Title() {
   );
 }`;
 
+function highlightWhenVisible(code: HTMLElement | null) {
+  if (!code || typeof IntersectionObserver === "undefined") return;
+
+  const observer = new IntersectionObserver((entries) => {
+    if (!entries.some((entry) => entry.isIntersecting)) return;
+
+    code.classList.add("highlighted");
+    observer.disconnect();
+  });
+  observer.observe(code);
+  return () => observer.disconnect();
+}
+
 export function QuickStart() {
   return (
     <section className="quick-start" id="quick-start">
@@ -26,7 +39,7 @@ export function QuickStart() {
         <div className="code-block">
           <div>Title.tsx</div>
           <pre>
-            <code>{QUICK_START_EXAMPLE}</code>
+            <code ref={highlightWhenVisible}>{QUICK_START_EXAMPLE}</code>
           </pre>
         </div>
       </div>

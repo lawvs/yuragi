@@ -1,4 +1,21 @@
+@font-face {
+  font-family: "Geist Mono Highlight";
+  src: url("/fonts/geist-mono-highlight/GeistMonoHighlight.woff2")
+    format("woff2");
+  font-display: swap;
+}
+
+/* Theme 3 (One Dark) uses palette entries 16–23. */
+@font-palette-values --yuragi {
+  font-family: "Geist Mono Highlight";
+  base-palette: dark;
+  override-colors:
+    16 #9d98a5, 17 #b2d7c5, 18 #efc28a, 19 #f29ac2,
+    20 #cab7f4, 21 #c2b7f5, 22 #e3be8f, 23 #b7adbf;
+}
+
 .quick-start {
+  --code-font: ui-monospace, SFMono-Regular, Menlo, monospace;
   padding: clamp(72px, 10vw, 130px);
   border-bottom: 1px solid var(--color-border);
   scroll-margin-top: 24px;
@@ -27,13 +44,13 @@
 
 .quick-start-row > span {
   color: var(--color-fg-secondary);
-  font: 0.66rem/1.5 ui-monospace, SFMono-Regular, Menlo, monospace;
+  font: 0.66rem/1.5 var(--code-font);
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }
 
 .quick-start code {
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-family: var(--code-font);
 }
 
 .install-block,
@@ -64,7 +81,7 @@
   border-bottom: 1px solid var(--color-border);
   padding: 10px 16px;
   color: var(--color-fg-secondary);
-  font: 0.66rem/1.4 ui-monospace, SFMono-Regular, Menlo, monospace;
+  font: 0.66rem/1.4 var(--code-font);
 }
 
 .code-block pre {
@@ -77,6 +94,15 @@
   color: var(--color-fg);
   font-size: 0.82rem;
   line-height: 1.75;
+}
+
+@supports (font-palette: --yuragi) {
+  .code-block pre code.highlighted {
+    font-family: "Geist Mono Highlight", var(--code-font);
+    font-kerning: none;
+    font-variation-settings: "THME" 3;
+    font-palette: --yuragi;
+  }
 }
 
 @media (max-width: 560px) {

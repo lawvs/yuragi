@@ -57,7 +57,17 @@ YURAGI_FONT="/path/to/title-font.otf" pnpm dev
 
 `YURAGI_FONT` also accepts an `http:` or `https:` URL. Remote fonts are
 downloaded into the same shared cache. Production builds use the configured
-remote default and do not commit font files to the repository.
+remote default for the title font.
+
+## Quick start highlighting
+
+The React example loads [Geist Mono Highlight](https://geist-mono-highlight.vercel.app/)
+when the code first enters the viewport. The install command keeps the system
+monospace font. `QuickStart.css` applies Yuragi's colors to the One Dark theme.
+
+The playground serves the standard WOFF2 alongside the
+[font license](public/fonts/geist-mono-highlight/OFL.txt) and
+[model license](public/fonts/geist-mono-highlight/LICENSE-gpu-lexer.txt).
 
 ## Requirements
 

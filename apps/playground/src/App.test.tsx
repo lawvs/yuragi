@@ -162,6 +162,7 @@ describe("App", () => {
   let host: HTMLDivElement;
 
   afterEach(() => {
+    vi.unstubAllGlobals();
     host.remove();
     reactMocks.startTransition.mockClear();
     staticYuragiMocks.mountCount = 0;
@@ -216,6 +217,37 @@ describe("App", () => {
     expect(title?.getAttribute("data-hover")).toBe("outline");
     expect(title?.getAttribute("data-animation-speed")).toBe("1.4");
     expect(host.querySelector("section#playground")).not.toBeNull();
+  });
+
+  it("enables highlighting only when the Quick start React example enters view", () => {
+    const observe = vi.fn();
+    const disconnect = vi.fn();
+    let notify!: (entries: { isIntersecting: boolean }[]) => void;
+    vi.stubGlobal(
+      "IntersectionObserver",
+      class {
+        constructor(callback: typeof notify) {
+          notify = callback;
+        }
+        observe = observe;
+        disconnect = disconnect;
+      },
+    );
+    renderApp();
+
+    const example = host.querySelector("#quick-start pre code");
+    const source = example?.textContent;
+    expect(source).toContain("<YuragiText");
+    expect(observe).toHaveBeenCalledWith(example);
+    act(() => notify([{ isIntersecting: false }]));
+    expect(host.querySelector("#quick-start .highlighted")).toBeNull();
+
+    act(() => notify([{ isIntersecting: false }, { isIntersecting: true }]));
+    expect([...host.querySelectorAll("#quick-start .highlighted")]).toEqual([
+      example,
+    ]);
+    expect(example?.textContent).toBe(source);
+    expect(disconnect).toHaveBeenCalled();
   });
 
   it("remounts the wordmark to replay enter without playing exit", () => {
