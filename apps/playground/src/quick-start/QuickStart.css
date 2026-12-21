@@ -1,3 +1,10 @@
+@font-face {
+  font-family: "Geist Mono Highlight";
+  src: url("https://geist-mono-highlight.vercel.app/GeistMonoHighlight.woff2")
+    format("woff2");
+  font-display: swap;
+}
+
 .quick-start {
   padding: clamp(72px, 10vw, 130px);
   border-bottom: 1px solid var(--color-border);
@@ -33,7 +40,10 @@
 }
 
 .quick-start code {
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-family: "Geist Mono Highlight", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-kerning: none;
+  font-variation-settings: "THME" 3;
+  font-palette: dark;
 }
 
 .install-block,
