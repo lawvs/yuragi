@@ -31,7 +31,7 @@ export function QuickStart() {
         <span>Install</span>
         <div className="install-block">
           <span aria-hidden="true">$</span>
-          <code>pnpm add @yuragi-labs/react</code>
+          <code ref={highlightWhenVisible}>pnpm add @yuragi-labs/react</code>
         </div>
       </div>
       <div className="quick-start-row">

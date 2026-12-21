@@ -97,7 +97,7 @@
 }
 
 @supports (font-palette: --yuragi) {
-  .code-block pre code.highlighted {
+  .quick-start code.highlighted {
     font-family: "Geist Mono Highlight", var(--code-font);
     font-kerning: none;
     font-variation-settings: "THME" 3;

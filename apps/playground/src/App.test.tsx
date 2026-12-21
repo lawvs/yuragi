@@ -219,35 +219,42 @@ describe("App", () => {
     expect(host.querySelector("section#playground")).not.toBeNull();
   });
 
-  it("enables highlighting only when the Quick start React example enters view", () => {
-    const observe = vi.fn();
+  it("highlights each Quick start snippet when it enters view", () => {
+    type Notify = (entries: { isIntersecting: boolean }[]) => void;
+    const observers = new Map<Element, Notify>();
     const disconnect = vi.fn();
-    let notify!: (entries: { isIntersecting: boolean }[]) => void;
     vi.stubGlobal(
       "IntersectionObserver",
       class {
-        constructor(callback: typeof notify) {
-          notify = callback;
+        constructor(readonly notify: Notify) {}
+        observe(code: Element) {
+          observers.set(code, this.notify);
         }
-        observe = observe;
         disconnect = disconnect;
       },
     );
     renderApp();
 
-    const example = host.querySelector("#quick-start pre code");
-    const source = example?.textContent;
+    const install = host.querySelector("#quick-start .install-block code")!;
+    const example = host.querySelector("#quick-start pre code")!;
+    const notifyInstall = observers.get(install)!;
+    const notifyExample = observers.get(example)!;
+    const source = example.textContent;
     expect(source).toContain("<YuragiText");
-    expect(observe).toHaveBeenCalledWith(example);
-    act(() => notify([{ isIntersecting: false }]));
+    act(() => notifyInstall([{ isIntersecting: false }]));
     expect(host.querySelector("#quick-start .highlighted")).toBeNull();
 
-    act(() => notify([{ isIntersecting: false }, { isIntersecting: true }]));
-    expect([...host.querySelectorAll("#quick-start .highlighted")]).toEqual([
-      example,
-    ]);
-    expect(example?.textContent).toBe(source);
-    expect(disconnect).toHaveBeenCalled();
+    act(() => notifyInstall([{ isIntersecting: true }]));
+    expect(install.classList.contains("highlighted")).toBe(true);
+    expect(install.textContent).toBe("pnpm add @yuragi-labs/react");
+    expect(example.classList.contains("highlighted")).toBe(false);
+
+    act(() => {
+      notifyExample([{ isIntersecting: false }, { isIntersecting: true }]);
+    });
+    expect(example.classList.contains("highlighted")).toBe(true);
+    expect(example.textContent).toBe(source);
+    expect(disconnect).toHaveBeenCalledTimes(2);
   });
 
   it("remounts the wordmark to replay enter without playing exit", () => {
